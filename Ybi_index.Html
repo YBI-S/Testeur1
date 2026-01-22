@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Portfolio - BIVEGUE DJAMPA YANN - BTS SIO SISR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+    <style>
+        /* ============================================
+           RESET ET VARIABLES GLOBALES - OPTIMISÉ MOBILE
+           ============================================ */
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #2563eb;
+            --accent-color: #3b82f6;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --gray-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding-top: var(--header-height);
+        }
+
+        /* ============================================
+           TYPOGRAPHIE OPTIMISÉE MOBILE
+           ============================================ */
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: var(--gray-color);
+        }
+
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 4vw, 2rem);
+        }
+
+        .section-padding {
+            padding: clamp(3rem, 8vw, 5rem) 0;
+        }
+
+        .bg-light {
+            background-color: #f1f5f9;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================
+           MENU RESPONSIVE POUR MOBILE
+           ============================================ */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            height: var(--header-height);
+            transition: var(--transition);
+        }
+
+        .main-header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 1rem;
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+        }
+
+        /* Menu Hamburger */
+        .menu-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+            border-radius: 1px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Menu Navigation */
+        .main-nav {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: 100%;
+            background: white;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            max-height: calc(100vh - var(--header-height));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .main-nav.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 1.5rem 0;
+        }
+
+        .nav-menu li {
+            margin: 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .nav-menu i {
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        /* ============================================
+           SECTION HERO - OPTIMISÉE MOBILE
+           ============================================ */
+        .hero-section {
+            position: relative;
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 480px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            min-height: 48px; /* Taille minimum pour le touch */
+            min-width: 140px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ============================================
+           SECTIONS COMMUNES - RESPONSIVE
+           ============================================ */
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 6vw, 3rem);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--gray-color);
+        }
+
+        /* Grid System pour mobile */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-3 {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Cartes */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* ============================================
+           SECTION PROFIL
+           ============================================ */
+        .profile-section {
+            display: grid;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr 2fr;
+                gap: 3rem;
+            }
+        }
+
+        .profile-image {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .profile-info {
+                text-align: left;
+            }
+        }
+
+        .profile-tagline {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 480px) {
+            .profile-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 8px;
+        }
+
+        .detail-item i {
+            color: var(--secondary-color);
+            font-size: 1.25rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 480px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============================================
+           SECTION COMPÉTENCES
+           ============================================ */
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+        }
+
+        .skill-percent {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        /* ============================================
+           SECTION STAGES
+           ============================================ */
+        .stage-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .stage-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .stage-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.375rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .stage-content {
+            padding: 1.5rem;
+        }
+
+        .mission-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mission-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .mission-icon {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--secondary-color);
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           SECTION RÉALISATIONS PRO
+           ============================================ */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        /* ============================================
+           SECTION VEILLE TECHNOLOGIQUE
+           ============================================ */
+        .veille-card {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .veille-card h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .article-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .article-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .article-date {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ============================================
+           SECTION RECTORAT
+           ============================================ */
+        .document-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .document-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .document-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .document-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .main-footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 0.5rem;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+        }
+
+        /* ============================================
+           UTILITAIRES ET ANIMATIONS
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Overlay pour menu mobile */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================================
+           ANIMATIONS SPÉCIFIQUES
+           ============================================ */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE SPÉCIFIQUE
+           ============================================ */
+        @media (max-width: 767px) {
+            .hero-section {
+                min-height: calc(100svh - var(--header-height));
+            }
+            
+            .card {
+                padding: 1.25rem;
+            }
+            
+            .section-padding {
+                padding: 2rem 0;
+            }
+            
+            .stage-content {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu a {
+                padding: 0.875rem 1rem;
+                font-size: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 600px) {
+            .hero-section {
+                min-height: auto;
+                padding: 3rem 0;
+            }
+            
+            .hero-title {
+                font-size: clamp(1.5rem, 5vw, 2.5rem);
+            }
+        }
+
+        /* Support des gestes tactiles */
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover,
+            .card:hover,
+            .filter-btn:hover {
+                transform: none;
+            }
+            
+            .btn:active,
+            .card:active,
+            .filter-btn:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --light-color: #0f172a;
+                --dark-color: #f8fafc;
+                --gray-color: #94a3b8;
+            }
+            
+            body {
+                background-color: #0f172a;
+                color: #f8fafc;
+            }
+            
+            .card,
+            .stage-card,
+            .project-card,
+            .document-card,
+            .stat-card {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            
+            .skill-bar {
+                background: #334155;
+            }
+            
+            .main-header {
+                background: rgba(30, 41, 59, 0.98);
+            }
+            
+            .main-nav {
+                background: #1e293b;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header et Navigation -->
+    <header class="main-header" id="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <span>BIVEGUE DJAMPA YANN</span>
+            </div>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Menu de navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="#accueil" class="active"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a href="#profil"><i class="fas fa-user"></i> Profil</a></li>
+                    <li><a href="#competences"><i class="fas fa-tools"></i> Compétences</a></li>
+                    <li><a href="#stages"><i class="fas fa-briefcase"></i> Stages</a></li>
+                    <li><a href="#realisations"><i class="fas fa-project-diagram"></i> Réalisations</a></li>
+                    <li><a href="#veille"><i class="fas fa-radar"></i> Veille Techno</a></li>
+                    <li><a href="#rectorat"><i class="fas fa-file-alt"></i> Documents Rectorat</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Overlay pour fermer le menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Section Accueil -->
+    <section id="accueil" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">BIVEGUE DJAMPA YANN</h1>
+                <p class="hero-subtitle">
+                    Étudiant en BTS SIO SISR passionné par la cybersécurité et les infrastructures réseaux. 
+                    Spécialisé dans l'administration système et réseau, je recherche un stage pour mettre en 
+                    pratique mes compétences et contribuer à des projets innovants.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#profil" class="btn btn-primary">
+                        <i class="fas fa-user-circle"></i>
+                        Découvrir mon profil
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i>
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <a href="#profil" aria-label="Défiler vers le bas">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section Profil -->
+    <section id="profil" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mon Profil</h2>
+                <p class="section-subtitle">Étudiant passionné en cybersécurité et infrastructure réseau</p>
+            </div>
+            
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="yann.jpeg" alt="Photo de Bivegue Djampa Yann">
+                </div>
+                
+                <div class="profile-info">
+                    <h3>BIVEGUE DJAMPA YANN</h3>
+                    <p class="profile-tagline">Étudiant BTS SIO SISR - Campus La Châtaigneraie</p>
+                    
+                    <p>Passionné par la cybersécurité et les innovations réseaux. Spécialisé dans l'administration système et réseau, avec une volonté d'approfondir mes connaissances en sécurité informatique.</p>
+                    
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>Formation</strong>
+                                <p>BTS SIO SISR - Campus La Châtaigneraie</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Localisation</strong>
+                                <p>Campus La Châtaigneraie</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-language"></i>
+                            <div>
+                                <strong>Langues</strong>
+                                <p>Anglais : Niveau B2</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <strong>Loisirs</strong>
+                                <p>Lecture, Sport, Danse</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-links">
+                        <p><i class="fas fa-envelope"></i> djampayann@djampayann</p>
+                        <a href="#" class="btn btn-primary" style="margin-top: 1rem;">
+                            <i class="fab fa-linkedin"></i>
+                            Voir mon LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-count="2">0</div>
+                    <p>Années de formation</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="2">0</div>
+                    <p>Stages en entreprise</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="5">0+</div>
+                    <p>Certifications</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-count="10">0+</div>
+                    <p>Projets réalisés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Compétences -->
+    <section id="competences" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mes Compétences</h2>
+                <p class="section-subtitle">Expertises techniques développées durant mon parcours</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="card-title">Réseau & Infrastructure</h3>
+                    <div class="skill-category">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">VLAN, Wi-Fi</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Cisco Packet Tracer</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Windows Server / AD</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="card-title">Développement</h3>
+                    <div class="skill-category">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Python</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">C#</span>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="70"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">PowerShell</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="75"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="card-title">Cybersécurité</h3>
+                    <div class="skill-category">
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Tests de sécurité</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="75"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Conformité RGPD</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="80"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Protection réseau</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-level" data-level="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Stages -->
+    <section id="stages" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mes Stages en Entreprise</h2>
+                <p class="section-subtitle">Expériences professionnelles BTS SIO SISR</p>
+            </div>
+            
+            <!-- Stage 1 -->
+            <div class="stage-card fade-in">
+                <div class="stage-header">
+                    <h3>SDA Market</h3>
+                    <p>Stage 1ère Année BTS SIO</p>
+                    <div class="stage-badge">SISR 1</div>
+                </div>
+                
+                <div class="stage-content">
+                    <p><strong>Période :</strong> 26 Mai - 27 Juin 2025</p>
+                    <p><strong>Objectif :</strong> Découverte de l'infrastructure informatique d'une entreprise et initiation aux tâches de support technique et maintenance réseau.</p>
+                    
+                    <h4>Missions réalisées :</h4>
+                    <div class="mission-item">
+                        <div class="mission-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div>
+                            <h5>Infrastructure réseau</h5>
+                            <p>Identification et marquage des câbles réseau, configuration des postes de travail</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mission-item">
+                        <div class="mission-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <h5>Support utilisateur</h5>
+                            <p>Support informatique aux utilisateurs, maintenance du parc informatique</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mission-item">
+                        <div class="mission-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div>
+                            <h5>Outils et gestion</h5>
+                            <p>Mise en place du GLPI, création de script Python pour conversion SQL</p>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-tags">
+                        <span class="skill-tag">Support technique</span>
+                        <span class="skill-tag">Réseau local</span>
+                        <span class="skill-tag">Windows Server</span>
+                        <span class="skill-tag">GLPI</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Active Directory</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stage 2 -->
+            <div class="stage-card fade-in">
+                <div class="stage-header">
+                    <h3>UIT d'Évreux</h3>
+                    <p>Stage 2ème Année BTS SIO</p>
+                    <div class="stage-badge">SISR 2</div>
+                </div>
+                
+                <div class="stage-content">
+                    <p><strong>Période :</strong> 05 janvier - 13 février 2026</p>
+                    <p><strong>Objectif :</strong> Approfondissement des compétences en administration système et réseau, avec une dimension sécurité et automatisation.</p>
+                    
+                    <h4>Missions réalisées :</h4>
+                    <div class="mission-item">
+                        <div class="mission-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h5>Sécurité et gestion</h5>
+                            <p>Administration Active Directory (GPO, OU), gestion des certificats (PKI, sécurité)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mission-item">
+                        <div class="mission-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <h5>Automatisation</h5>
+                            <p>Automatisation PowerShell pour les tâches administratives, création de scripts de déploiement</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mission-item">
+                        <div class="mission-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div>
+                            <h5>Infrastructure avancée</h5>
+                            <p>Mise en place d'un serveur RADIUS, configuration d'authentification réseau</p>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-tags">
+                        <span class="skill-tag">Active Directory</span>
+                        <span class="skill-tag">PowerShell</span>
+                        <span class="skill-tag">RADIUS</span>
+                        <span class="skill-tag">PKI</span>
+                        <span class="skill-tag">GPO</span>
+                        <span class="skill-tag">Infrastructure</span>
+                        <span class="skill-tag">Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Réalisations Professionnelles -->
+    <section id="realisations" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Réalisations Professionnelles</h2>
+                <p class="section-subtitle">Portfolio des projets et compétences développées durant mes stages</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Toutes</button>
+                <button class="filter-btn" data-filter="dev">Développement</button>
+                <button class="filter-btn" data-filter="network">Réseau</button>
+                <button class="filter-btn" data-filter="security">Sécurité</button>
+                <button class="filter-btn" data-filter="support">Support</button>
+            </div>
+            
+            <div class="grid grid-2" id="projects-container">
+                <!-- Projets seront chargés dynamiquement -->
+            </div>
+            
+            <div class="text-center" style="margin-top: 2rem;">
+                <button class="btn btn-primary" id="load-more">
+                    <i class="fas fa-plus"></i>
+                    Voir plus de projets
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Veille Technologique -->
+    <section id="veille" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Veille Technologique Cisco</h2>
+                <p class="section-subtitle">Surveillance continue des innovations Cisco en cybersécurité et infrastructures réseau</p>
+            </div>
+            
+            <div class="veille-card">
+                <h3><i class="fab fa-cisco"></i> Cybersécurité Cisco</h3>
+                <div class="article-item">
+                    <div class="article-date">28 août 2025</div>
+                    <h4>Vulnérabilité zero-day IOS</h4>
+                    <p>Vulnérabilité zero-day dans IOS permettant l'exécution de code arbitraire avec privilèges root.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Sécurité</span>
+                        <span class="skill-tag">Cisco</span>
+                        <span class="skill-tag">Zero-day</span>
+                    </div>
+                </div>
+                
+                <div class="article-item">
+                    <div class="article-date">25 septembre 2025</div>
+                    <h4>Patch urgent pare-feu Cisco</h4>
+                    <p>La CISA demande de patcher immédiatement les pare-feu Cisco ASA pour corriger deux vulnérabilités critiques.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Firewall</span>
+                        <span class="skill-tag">Sécurité</span>
+                        <span class="skill-tag">Patch</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="veille-card">
+                <h3><i class="fas fa-network-wired"></i> Infrastructure Cisco</h3>
+                <div class="article-item">
+                    <div class="article-date">10 juin 2025</div>
+                    <h4>Cisco sécurise les réseaux IA</h4>
+                    <p>Architecture réseau sécurisée pour environnements IA, intégrant gestion unifiée et sécurité résistante aux attaques quantiques.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">IA</span>
+                        <span class="skill-tag">Réseau</span>
+                        <span class="skill-tag">Sécurité</span>
+                    </div>
+                </div>
+                
+                <div class="article-item">
+                    <div class="article-date">25 août 2025</div>
+                    <h4>Logiciel cloud quantique Cisco</h4>
+                    <p>Cisco crée un cloud informatique quantique unifié, connectant des ordinateurs quantiques de différents fournisseurs.</p>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Quantique</span>
+                        <span class="skill-tag">Cloud</span>
+                        <span class="skill-tag">Innovation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Documents Rectorat -->
+    <section id="rectorat" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Documents pour le Rectorat</h2>
+                <p class="section-subtitle">Dossier complet des rapports de stage et synthèses pour l'évaluation académique</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="document-card">
+                    <div class="document-header">
+                        <i class="fas fa-file-pdf document-icon"></i>
+                        <div>
+                            <h3>Rapport de Stage 1</h3>
+                            <p>SISR 1 - SDA Market</p>
+                        </div>
+                    </div>
+                    <p><strong>Période :</strong> 26 Mai - 27 Juin 2025</p>
+                    <p><strong>Pages :</strong> 45 pages complètes</p>
+                    <div class="document-actions">
+                        <a href="#" class="btn-download" onclick="downloadDocument('stage1')">
+                            <i class="fas fa-download"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="document-header">
+                        <i class="fas fa-file-pdf document-icon"></i>
+                        <div>
+                            <h3>Rapport de Stage 2</h3>
+                            <p>SISR 2 - UIT Évreux</p>
+                        </div>
+                    </div>
+                    <p><strong>Période :</strong> 05 Jan - 13 Fév 2026</p>
+                    <p><strong>Pages :</strong> 60 pages + annexes</p>
+                    <div class="document-actions">
+                        <a href="#" class="btn-download" onclick="downloadDocument('stage2')">
+                            <i class="fas fa-download"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="document-card">
+                    <div class="document-header">
+                        <i class="fas fa-table document-icon"></i>
+                        <div>
+                            <h3>Tableau des Réalisations</h3>
+                            <p>Synthèse des compétences</p>
+                        </div>
+                    </div>
+                    <p><strong>Contenu :</strong> Missions détaillées par stage</p>
+                    <p><strong>Format :</strong> Excel structuré (.xlsx)</p>
+                    <div class="document-actions">
+                        <a href="#" class="btn-download" onclick="downloadDocument('tableau')">
+                            <i class="fas fa-download"></i>
+                            Télécharger
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Contact</h2>
+                <p class="section-subtitle">Disponible pour discuter de projets ou opportunités professionnelles</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card text-center">
+                    <div class="card-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="card-title">Informations personnelles</h3>
+                    <p><strong>Nom :</strong> BIVEGUE DJAMPA YANN</p>
+                    <p><strong>Email :</strong> djampayann@djampayann</p>
+                    <p><strong>Localisation :</strong> Campus La Châtaigneraie</p>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="card-title">Formation</h3>
+                    <p><strong>Diplôme :</strong> BTS SIO SISR</p>
+                    <p><strong>Établissement :</strong> Campus La Châtaigneraie</p>
+                    <p><strong>Spécialité :</strong> Infrastructure Réseau & Cybersécurité</p>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="card-title">Domaines d'expertise</h3>
+                    <p>• Cybersécurité</p>
+                    <p>• Infrastructure Réseau</p>
+                    <p>• Administration Système</p>
+                    <p>• Automatisation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Portfolio</h3>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#profil">Profil</a></li>
+                        <li><a href="#competences">Compétences</a></li>
+                        <li><a href="#stages">Stages</a></li>
+                        <li><a href="#realisations">Réalisations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Veille & Documents</h3>
+                    <ul class="footer-links">
+                        <li><a href="#veille">Veille Technologique</a></li>
+                        <li><a href="#rectorat">Documents Rectorat</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-user"></i> BIVEGUE DJAMPA YANN</p>
+                        <p><i class="fas fa-envelope"></i> djampayann@djampayann</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Campus La Châtaigneraie</p>
+                        <p><i class="fas fa-graduation-cap"></i> BTS SIO SISR</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Portfolio - BIVEGUE DJAMPA YANN - BTS SIO SISR</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Dernière mise à jour : Décembre 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton retour en haut -->
+    <a href="#accueil" class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        // Données des projets pour la section Réalisations
+        const projectsData = [
+            {
+                id: 1,
+                title: "Site Web Corporate SDA Market",
+                description: "Refonte du site web corporate avec mise en place d'un système de gestion de contenu et optimisation pour les mobiles.",
+                category: "dev",
+                date: "Mai - Juin 2025",
+                tags: ["HTML5", "CSS3", "JavaScript", "WordPress"]
+            },
+            {
+                id: 2,
+                title: "Audit de Sécurité Réseau",
+                description: "Audit complet de l'infrastructure réseau avec identification des vulnérabilités et recommandations de sécurisation.",
+                category: "security",
+                date: "Janvier 2026",
+                tags: ["WAPT", "Nmap", "Wireshark", "Metasploit"]
+            },
+            {
+                id: 3,
+                title: "Migration Infrastructure Réseau",
+                description: "Migration des switches vers une nouvelle architecture VLAN et mise en place d'un système de monitoring.",
+                category: "network",
+                date: "Février 2026",
+                tags: ["Cisco IOS", "VLAN", "SNMP", "Monitoring"]
+            },
+            {
+                id: 4,
+                title: "Automatisation avec Python",
+                description: "Développement de scripts Python pour l'automatisation des tâches d'administration et conversion de données.",
+                category: "dev",
+                date: "Juin 2025",
+                tags: ["Python", "Automation", "Scripting", "SQL"]
+            },
+            {
+                id: 5,
+                title: "Déploiement GLPI & Support",
+                description: "Mise en place de l'outil GLPI pour la gestion des incidents et support technique aux utilisateurs.",
+                category: "support",
+                date: "Mai 2025",
+                tags: ["GLPI", "Helpdesk", "ITSM", "Support"]
+            },
+            {
+                id: 6,
+                title: "Tests de Pénétration WAPT",
+                description: "Réalisation de tests de pénétration avec l'outil WAPT et renforcement de la sécurité des serveurs.",
+                category: "security",
+                date: "Janvier 2026",
+                tags: ["WAPT", "Pentesting", "Security", "OWASP"]
+            }
+        ];
+
+        // État global
+        let currentFilter = 'all';
+        let visibleProjects = 3;
+        let isLoading = false;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            initAnimations();
+            initProjects();
+            initStats();
+            initSkills();
+            initScrollEffects();
+        });
+
+        // Navigation mobile
+        function initNavigation() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+            const overlay = document.getElementById('overlay');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                mainNav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+            });
+
+            overlay.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                mainNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    mainNav.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    // Mettre à jour l'état actif
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Navigation clavier
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    mainNav.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+
+        // Animations au scroll
+        function initAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // Gestion des projets
+        function initProjects() {
+            const container = document.getElementById('projects-container');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const loadMoreBtn = document.getElementById('load-more');
+
+            // Filtrage
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    visibleProjects = 3;
+                    renderProjects();
+                });
+            });
+
+            // Charger plus
+            loadMoreBtn.addEventListener('click', () => {
+                if (isLoading) return;
+                
+                isLoading = true;
+                loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Chargement...';
+                
+                setTimeout(() => {
+                    visibleProjects += 3;
+                    renderProjects();
+                    isLoading = false;
+                    loadMoreBtn.innerHTML = '<i class="fas fa-plus"></i> Voir plus de projets';
+                    
+                    // Cacher le bouton si tout est affiché
+                    const filteredProjects = getFilteredProjects();
+                    if (visibleProjects >= filteredProjects.length) {
+                        loadMoreBtn.style.display = 'none';
+                    }
+                }, 500);
+            });
+
+            renderProjects();
+        }
+
+        function getFilteredProjects() {
+            if (currentFilter === 'all') return projectsData;
+            return projectsData.filter(project => project.category === currentFilter);
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projects-container');
+            const filteredProjects = getFilteredProjects();
+            const projectsToShow = filteredProjects.slice(0, visibleProjects);
+            const loadMoreBtn = document.getElementById('load-more');
+
+            container.innerHTML = projectsToShow.map(project => `
+                <div class="project-card fade-in" data-category="${project.category}">
+                    <div class="project-content">
+                        <h3>${project.title}</h3>
+                        <p><strong>Date :</strong> ${project.date}</p>
+                        <p>${project.description}</p>
+                        <div class="skills-tags">
+                            ${project.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Gérer la visibilité du bouton "Voir plus"
+            loadMoreBtn.style.display = filteredProjects.length > visibleProjects ? 'block' : 'none';
+
+            // Réinitialiser les animations
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    if (isElementInViewport(el)) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 100);
+        }
+
+        // Compteurs animés
+        function initStats() {
+            const counters = document.querySelectorAll('.stat-number[data-count]');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.dataset.count);
+                        animateCounter(counter, target);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 30);
+        }
+
+        // Barres de compétences
+        function initSkills() {
+            const skillBars = document.querySelectorAll('.skill-level[data-level]');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target;
+                        const level = bar.dataset.level;
+                        bar.style.width = level + '%';
+                        observer.unobserve(bar);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            skillBars.forEach(bar => observer.observe(bar));
+        }
+
+        // Effets de scroll
+        function initScrollEffects() {
+            const header = document.getElementById('main-header');
+            const backToTop = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                // Header scroll
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                // Back to top button
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+
+                // Mise à jour de la navigation active
+                updateActiveNavLink();
+            });
+
+            // Smooth scroll pour les ancres
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        const headerHeight = document.getElementById('main-header').offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const headerHeight = document.getElementById('main-header').offsetHeight;
+                
+                if (window.scrollY >= (sectionTop - headerHeight - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Utilitaires
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Simulation de téléchargement
+        function downloadDocument(type) {
+            const files = {
+                stage1: { name: "Rapport_Stage_1_SISR.pdf", title: "Rapport de Stage 1" },
+                stage2: { name: "Rapport_Stage_2_SISR.pdf", title: "Rapport de Stage 2" },
+                tableau: { name: "Tableau_Realisations.xlsx", title: "Tableau des Réalisations" }
+            };
+
+            const file = files[type];
+            if (!file) return;
+
+            // Animation sur le bouton
+            const btn = event.target.closest('.btn-download');
+            const originalHTML = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Préparation...';
+            btn.style.opacity = '0.7';
+
+            // Simulation
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.opacity = '1';
+                showNotification(`Téléchargement simulé : ${file.title}`);
+            }, 1500);
+        }
+
+        function showNotification(message) {
+            // Créer la notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--secondary-color);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                max-width: 300px;
+                border-left: 4px solid var(--accent-color);
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Supprimer après 4 secondes
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease reverse forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        // Ajouter les styles d'animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
